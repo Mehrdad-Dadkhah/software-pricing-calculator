@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ماشین‌حساب استراتژیک قیمت‌گذاری نرم‌افزار</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Persian Font (Vazirmatn) -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #4f46e5;
+            cursor: pointer;
+            margin-top: -6px; 
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #e5e7eb;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 pb-20">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-l from-indigo-700 to-purple-800 text-white py-8 px-4 shadow-lg">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex items-center gap-3 mb-2">
+                <i data-lucide="calculator" class="w-8 h-8 text-indigo-200"></i>
+                <h1 class="text-2xl md:text-3xl font-bold">ماشین‌حساب استراتژیک قیمت‌گذاری نرم‌افزار</h1>
+            </div>
+            <p class="text-indigo-100 text-sm md:text-base opacity-90 max-w-2xl leading-relaxed">
+                بر اساس الگوریتم چندوجهی: ترکیب شاخص‌های مالی، موقعیت استراتژیک توسعه‌دهنده و شرایط کارفرما.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 mt-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+        
+        <!-- Left Column: Inputs -->
+        <div class="md:col-span-7 space-y-8">
+            
+            <!-- Section 1: Financials -->
+            <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex items-center gap-2 mb-6 border-b border-gray-100 pb-4">
+                    <i data-lucide="briefcase" class="text-indigo-600"></i>
+                    <h2 class="text-lg font-bold">۱. مبنای مالی (Formula Base)</h2>
+                </div>
+
+                <!-- Monthly Rate -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-sm font-medium text-gray-700">حقوق ماهانه مورد انتظار (بدترین حالت)</label>
+                        <span id="display-monthly" class="text-indigo-600 font-bold bg-indigo-50 px-2 py-1 rounded text-sm">50,000,000 تومان</span>
+                    </div>
+                    <input type="range" id="input-monthly" min="10000000" max="300000000" step="5000000" value="50000000" class="w-full">
+                    <p class="text-xs text-gray-500 mt-2">* R_Monthly: مبنای ارزش زمان شما اگر فول‌تایم کار می‌کردید.</p>
+                </div>
+
+                <!-- Dev Days -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-sm font-medium text-gray-700">زمان خالص توسعه (T-Dev)</label>
+                        <span id="display-days" class="text-indigo-600 font-bold bg-indigo-50 px-2 py-1 rounded text-sm">20 روز کاری</span>
+                    </div>
+                    <input type="range" id="input-days" min="1" max="180" step="1" value="20" class="w-full">
+                </div>
+
+                <!-- Overhead -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-sm font-medium text-gray-700">سربار و پشتیبانی (جلسات، باگ‌گیری)</label>
+                        <span id="display-overhead" class="text-indigo-600 font-bold bg-indigo-50 px-2 py-1 rounded text-sm">20 درصد اضافه</span>
+                    </div>
+                    <input type="range" id="input-overhead" min="0" max="100" step="5" value="20" class="w-full">
+                </div>
+
+                <div class="bg-blue-50 text-blue-800 text-xs p-3 rounded-lg flex items-start gap-2">
+                    <i data-lucide="clock" size="14" class="mt-0.5 shrink-0 w-4 h-4"></i>
+                    <span id="summary-time">
+                        زمان نهایی محاسبه شده: ...
+                    </span>
+                </div>
+            </section>
+
+            <!-- Section 2: Strategy -->
+            <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex items-center gap-2 mb-6 border-b border-gray-100 pb-4">
+                    <i data-lucide="trending-up" class="text-indigo-600"></i>
+                    <h2 class="text-lg font-bold">۲. استراتژی شما (موقعیت فعلی)</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="scenario-container">
+                    <!-- Cards will be handled by JS logic for selection classes -->
+                    
+                    <div onclick="setScenario('first_project')" id="card-first_project" class="scenario-card p-5 rounded-2xl border cursor-pointer transition-all duration-300">
+                        <div class="flex items-center gap-2 font-bold mb-1 text-indigo-900">
+                            <i data-lucide="award" class="w-5 h-5"></i> پروژه اول / رزومه
+                        </div>
+                        <p class="text-xs text-gray-500">هدف: کسب تجربه. قیمت پایین برای گرفتن قطعی کار.</p>
+                    </div>
+
+                    <div onclick="setScenario('standard')" id="card-standard" class="scenario-card p-5 rounded-2xl border cursor-pointer transition-all duration-300">
+                        <div class="flex items-center gap-2 font-bold mb-1 text-indigo-900">
+                            <i data-lucide="check-circle" class="w-5 h-5"></i> حالت استاندارد
+                        </div>
+                        <p class="text-xs text-gray-500">رزومه دارید، عجله ندارید. تمرکز بر C-Base.</p>
+                    </div>
+
+                    <div onclick="setScenario('high_demand')" id="card-high_demand" class="scenario-card p-5 rounded-2xl border cursor-pointer transition-all duration-300">
+                        <div class="flex items-center gap-2 font-bold mb-1 text-indigo-900">
+                            <i data-lucide="trending-up" class="w-5 h-5"></i> شلوغ (High Demand)
+                        </div>
+                        <p class="text-xs text-gray-500">وقت ندارید. قیمت چند برابر برای توجیه فشار کاری.</p>
+                    </div>
+
+                    <div onclick="setScenario('need_money')" id="card-need_money" class="scenario-card p-5 rounded-2xl border cursor-pointer transition-all duration-300">
+                        <div class="flex items-center gap-2 font-bold mb-1 text-indigo-900">
+                            <i data-lucide="alert-triangle" class="w-5 h-5"></i> نیاز مالی فوری
+                        </div>
+                        <p class="text-xs text-gray-500">کاهش ریسک برای نقدشوندگی سریع. نه خیلی کم، نه زیاد.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Client & Market -->
+            <section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex items-center gap-2 mb-6 border-b border-gray-100 pb-4">
+                    <i data-lucide="user" class="text-indigo-600"></i>
+                    <h2 class="text-lg font-bold">۳. شرایط کارفرما و بازار</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Client Financial Status -->
+                    <div>
+                        <label class="text-sm font-medium text-gray-700 block mb-2">وضعیت مالی کارفرما</label>
+                        <div class="flex bg-gray-100 p-1 rounded-lg">
+                            <button onclick="setClientStatus('startup')" id="btn-startup" class="client-btn flex-1 py-2 text-xs sm:text-sm rounded-md transition-all">نوپا / بودجه محدود</button>
+                            <button onclick="setClientStatus('stable')" id="btn-stable" class="client-btn flex-1 py-2 text-xs sm:text-sm rounded-md transition-all">کسب‌وکار فعال</button>
+                            <button onclick="setClientStatus('rich_corp')" id="btn-rich_corp" class="client-btn flex-1 py-2 text-xs sm:text-sm rounded-md transition-all">برند معروف / پولدار</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-sm font-medium text-gray-700 block mb-2">اعتبار معرف (برش)</label>
+                            <select id="input-referral" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm bg-white">
+                                <option value="none">بدون معرف / فضای مجازی</option>
+                                <option value="normal">معرف معمولی</option>
+                                <option value="strong">معرف با نفوذ بالا (تضمینی)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-sm font-medium text-gray-700 block mb-2">وضعیت رقابت</label>
+                            <select id="input-competition" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none text-sm bg-white">
+                                <option value="normal">معمولی (چند گزینه دارند)</option>
+                                <option value="high_comp">رقابت بالا (گزینه‌های ارزان)</option>
+                                <option value="exclusive">انحصاری (فقط شما)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Column: Results -->
+        <div class="md:col-span-5">
+            <div class="sticky top-6 space-y-6">
+                
+                <!-- Main Result Card -->
+                <div class="bg-indigo-900 text-white p-6 rounded-3xl shadow-xl relative overflow-hidden">
+                    <!-- Background Pattern -->
+                    <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+                        <svg width="100%" height="100%">
+                            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                            </pattern>
+                            <rect width="100%" height="100%" fill="url(#grid)" />
+                        </svg>
+                    </div>
+
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-indigo-200 text-sm font-medium uppercase tracking-wider">قیمت نهایی پیشنهادی</h3>
+                            <div id="result-code" class="bg-indigo-800/50 px-2 py-1 rounded text-xs text-indigo-200 font-mono">
+                                Code: 100%
+                            </div>
+                        </div>
+                        
+                        <div class="mb-2 tracking-tight">
+                            <span id="result-millions" class="text-4xl md:text-5xl font-bold">0.0</span>
+                            <span class="text-2xl font-normal text-indigo-300">میلیون</span>
+                        </div>
+                        <div id="result-toman" class="text-indigo-300 text-sm mb-6">
+                            0 تومان
+                        </div>
+
+                        <div class="space-y-3 border-t border-indigo-800 pt-4 text-sm">
+                            <div class="flex justify-between">
+                                <span class="opacity-70">هزینه پایه (زمان):</span>
+                                <span id="result-base">0 م</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="opacity-70">ضریب استراتژیک:</span>
+                                <span id="result-multiplier" class="text-green-400">1.00x</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 bg-white/10 p-3 rounded-lg text-xs leading-5 text-indigo-100">
+                            <strong class="block mb-1 text-white">تحلیل الگوریتم:</strong>
+                            <span id="result-desc">...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase Pricing -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border-r-4 border-r-orange-500">
+                    <div class="flex items-center gap-2 mb-3">
+                        <i data-lucide="shield" class="text-orange-500 w-5 h-5"></i>
+                        <h3 class="font-bold text-gray-800">پیشنهاد فازبندی (مدیریت ریسک)</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                        برای جلوگیری از ضرر در برابر کارفرمای ناشناخته یا "سمی"، پروژه را خرد کنید:
+                    </p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-gray-50 p-3 rounded border text-center">
+                            <div class="text-xs text-gray-500 mb-1">فاز اول (۳۰٪)</div>
+                            <div id="phase-1" class="font-bold text-gray-800">0 م</div>
+                        </div>
+                        <div class="bg-gray-50 p-3 rounded border text-center">
+                            <div class="text-xs text-gray-500 mb-1">فاز دوم (۷۰٪)</div>
+                            <div id="phase-2" class="font-bold text-gray-800">0 م</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="showFormulaInfo()" class="flex items-center justify-center gap-2 py-3 rounded-xl border border-gray-300 hover:bg-gray-50 text-gray-700 transition-colors">
+                        <i data-lucide="info" class="w-4 h-4"></i> <span class="text-sm">جزئیات فرمول</span>
+                    </button>
+                    <button onclick="copyToClipboard()" class="flex items-center justify-center gap-2 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition-colors shadow-lg shadow-indigo-200">
+                        <i data-lucide="copy" class="w-4 h-4"></i> <span class="text-sm">کپی پیشنهاد</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Logic Script -->
+    <script>
+        // --- State ---
+        const state = {
+            monthlyRate: 50000000,
+            devDays: 20,
+            overheadPercent: 20,
+            scenario: 'standard',
+            clientStatus: 'stable',
+            referralPower: 'none',
+            competition: 'normal',
+            // Calculated values
+            finalPrice: 0,
+            totalDays: 0
+        };
+
+        // --- Initial Setup ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            updateUI();
+        });
+
+        // --- Event Listeners ---
+        
+        // Sliders
+        document.getElementById('input-monthly').addEventListener('input', (e) => {
+            state.monthlyRate = parseInt(e.target.value);
+            updateUI();
+        });
+        document.getElementById('input-days').addEventListener('input', (e) => {
+            state.devDays = parseInt(e.target.value);
+            updateUI();
+        });
+        document.getElementById('input-overhead').addEventListener('input', (e) => {
+            state.overheadPercent = parseInt(e.target.value);
+            updateUI();
+        });
+
+        // Selects
+        document.getElementById('input-referral').addEventListener('change', (e) => {
+            state.referralPower = e.target.value;
+            updateUI();
+        });
+        document.getElementById('input-competition').addEventListener('change', (e) => {
+            state.competition = e.target.value;
+            updateUI();
+        });
+
+        // --- Logic & UI Updates ---
+
+        function setScenario(value) {
+            state.scenario = value;
+            updateUI();
+        }
+
+        function setClientStatus(value) {
+            state.clientStatus = value;
+            updateUI();
+        }
+
+        function updateUI() {
+            // 1. Calculations
+            const dailyRate = state.monthlyRate / 22;
+            const supportDays = state.devDays * (state.overheadPercent / 100);
+            state.totalDays = state.devDays + supportDays;
+            const baseCost = state.totalDays * dailyRate;
+
+            // Strategies
+            let strategyMult = 1.0;
+            let strategyDesc = "";
+            switch (state.scenario) {
+                case 'first_project': strategyMult = 0.65; strategyDesc = "تمرکز بر کسب تجربه و رزومه (قیمت رقابتی)"; break;
+                case 'standard': strategyMult = 1.1; strategyDesc = "تمرکز بر پوشش هزینه‌ها و سود استاندارد"; break;
+                case 'high_demand': strategyMult = 2.5; strategyDesc = "قیمت بازدارنده یا بسیار پرسود (چند برابر عرف)"; break;
+                case 'need_money': strategyMult = 0.9; strategyDesc = "تعادل بین ریسک و نیاز مالی (کاهش حاشیه سود)"; break;
+            }
+
+            // Client Status
+            let clientMult = 1.0;
+            if (state.clientStatus === 'startup') clientMult = 0.85;
+            if (state.clientStatus === 'rich_corp') clientMult = 1.4;
+
+            // Referral
+            let referralMult = 1.0;
+            if (state.referralPower === 'strong') referralMult = 1.25;
+
+            // Competition
+            let compMult = 1.0;
+            if (state.competition === 'exclusive') compMult = 1.2;
+            if (state.competition === 'high_comp') compMult = 0.9;
+
+            const totalMultiplier = strategyMult * clientMult * referralMult * compMult;
+            state.finalPrice = baseCost * totalMultiplier;
+
+            // 2. DOM Updates (Inputs display text)
+            document.getElementById('display-monthly').textContent = state.monthlyRate.toLocaleString() + ' تومان';
+            document.getElementById('display-days').textContent = state.devDays + ' روز کاری';
+            document.getElementById('display-overhead').textContent = state.overheadPercent + ' درصد اضافه';
+            document.getElementById('summary-time').innerHTML = 
+                `زمان نهایی محاسبه شده: <strong>${Math.round(state.totalDays)} روز</strong> (شامل ${supportDays.toFixed(1)} روز سربار)`;
+
+            // 3. DOM Updates (Scenario Selection Visuals)
+            const scenarios = ['first_project', 'standard', 'high_demand', 'need_money'];
+            scenarios.forEach(s => {
+                const el = document.getElementById('card-' + s);
+                if (state.scenario === s) {
+                    el.className = "scenario-card p-5 rounded-2xl border cursor-pointer transition-all duration-300 bg-indigo-50 border-indigo-500 ring-1 ring-indigo-500 shadow-md";
+                } else {
+                    el.className = "scenario-card p-5 rounded-2xl border cursor-pointer transition-all duration-300 bg-white border-gray-200 hover:border-indigo-300 shadow-sm";
+                }
+            });
+
+            // 4. DOM Updates (Client Status Visuals)
+            const clients = ['startup', 'stable', 'rich_corp'];
+            clients.forEach(c => {
+                const el = document.getElementById('btn-' + c);
+                if (state.clientStatus === c) {
+                    el.className = "client-btn flex-1 py-2 text-xs sm:text-sm rounded-md transition-all bg-white shadow text-indigo-700 font-bold";
+                } else {
+                    el.className = "client-btn flex-1 py-2 text-xs sm:text-sm rounded-md transition-all text-gray-500 hover:text-gray-700";
+                }
+            });
+
+            // 5. DOM Updates (Final Results)
+            document.getElementById('result-code').textContent = `Code: ${Math.round(totalMultiplier * 100)}%`;
+            document.getElementById('result-millions').textContent = (state.finalPrice / 1000000).toFixed(1);
+            document.getElementById('result-toman').textContent = Math.floor(state.finalPrice).toLocaleString() + ' تومان';
+            
+            document.getElementById('result-base').textContent = (baseCost / 1000000).toFixed(1) + ' م';
+            
+            const multEl = document.getElementById('result-multiplier');
+            multEl.textContent = totalMultiplier.toFixed(2) + 'x';
+            multEl.className = totalMultiplier >= 1 ? 'text-green-400' : 'text-red-300';
+
+            let desc = `${strategyDesc}. با توجه به `;
+            desc += state.clientStatus === 'rich_corp' ? 'توان مالی بالای کارفرما' : state.clientStatus === 'startup' ? 'بودجه محدود کارفرما' : 'وضعیت کارفرما';
+            desc += ' و ';
+            desc += state.referralPower === 'strong' ? 'قدرت بالای معرف' : 'شرایط معرفی';
+            desc += '، قیمت تعدیل شد.';
+            document.getElementById('result-desc').textContent = desc;
+
+            // 6. Phase Pricing
+            document.getElementById('phase-1').textContent = ((state.finalPrice * 0.3)/1000000).toFixed(1) + ' م';
+            document.getElementById('phase-2').textContent = ((state.finalPrice * 0.7)/1000000).toFixed(1) + ' م';
+        }
+
+        // --- Actions ---
+
+        function showFormulaInfo() {
+            alert("هزینه پایه بر اساس فرمول: (حقوق ماهانه / ۲۲) * (روزهای توسعه + روزهای سربار) محاسبه شده است.");
+        }
+
+        function copyToClipboard() {
+            const text = `پیشنهاد قیمت توسعه نرم‌افزار:\nمبلغ برآوردی: ${Math.floor(state.finalPrice).toLocaleString()} تومان\nزمان حدودی: ${Math.round(state.totalDays)} روز کاری\nبر اساس شرح نیازمندی‌ها و آنالیز فنی.`;
+            
+            // Modern clipboard API with fallback
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => alert("متن پیشنهاد قیمت در کلیپ‌بورد کپی شد."));
+            } else {
+                // Fallback for older browsers or non-secure context
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed";
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    alert("متن پیشنهاد قیمت در کلیپ‌بورد کپی شد.");
+                } catch (err) {
+                    console.error('Unable to copy', err);
+                }
+                document.body.removeChild(textArea);
+            }
+        }
+    </script>
+</body>
+</html>
